@@ -1,0 +1,129 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+// Cargar key.properties para firma de release
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+def keystoreReady = false
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withReader('UTF-8') { reader ->
+        keystoreProperties.load(reader)
+    }
+    // Solo usar firma de release si el keystore file existe
+    def storeFilePath = keystoreProperties['storeFile']
+    if (storeFilePath != null && file(storeFilePath).exists()) {
+        keystoreReady = true
+    }
+}
+
+android {
+    namespace "com.example.tsmobile"
+    compileSdk 36
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "com.example.tsmobile"
+        manifestPlaceholders = [
+            applicationName: "io.flutter.app.FlutterApplication",
+            MAPS_API_KEY: System.getenv("MAPS_API_KEY") ?: project.findProperty("MAPS_API_KEY") ?: "REPLACE_ME"
+        ]
+    minSdkVersion flutter.minSdkVersion
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreReady) {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+
+    flavorDimensions "env"
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            // Usa firma de release si el keystore existe, sino usa debug
+            if (keystoreReady) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    productFlavors {
+        dev {
+            dimension "env"
+            resValue "string", "app_name", "ST Daka Dev"
+            versionName "1.0.8-dev"
+            versionCode 108
+        }
+        qa {
+            dimension "env"
+            resValue "string", "app_name", "ST Daka QA"
+            versionName "1.0.8-beta"
+            versionCode 108
+        }
+        prod {
+            dimension "env"
+            resValue "string", "app_name", "Servicio Técnico Daka"
+            versionName "1.0.8"
+            versionCode 108
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+}
+
+

@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Dev Debug",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--flavor",
+        "dev",
+        "--target",
+        "lib/main.dart"
+      ]
+    },
+    {
+      "name": "QA Debug",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--flavor",
+        "qa",
+        "--target",
+        "lib/main.dart"
+      ]
+    },
+    {
+      "name": "Prod Debug",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--flavor",
+        "prod",
+        "--target",
+        "lib/main.dart"
+      ]
+    }
+  ]
+}

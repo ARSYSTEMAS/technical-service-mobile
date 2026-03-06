@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "150752142012",
+    "project_id": "servicio-tecnico-45361",
+    "storage_bucket": "servicio-tecnico-45361.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:150752142012:android:f03a8229b2dda91b9ca6b9",
+        "android_client_info": {
+          "package_name": "com.example.tsmobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABjsoxFG4s-El32pPJJBfQrJ3m5KH_fig"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,13 @@
+flutter_native_splash:
+  background_image: "assets/images/daki8.png"
+  android_12:
+    background_image: "assets/images/daki8.png"
+    fullscreen: true
+
+  image: assets/images/daki8.png
+  android_gravity: center 
+
+  ios_content_mode: center  # Evitar que la imagen se estire en iOS
+
+  # Configuraciones adicionales opcionales
+  fullscreen: true
